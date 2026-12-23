@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitney&#39;s Year-End Calendar</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A mobile-first social media content calendar website for a mountain real estate agent, covering late December 2026 to January 2, 2027. The client swipes through carousels and story sequences, opens and copies each caption, then taps Approved or Needs revision and leaves remarks. Black and white brokerage design with large serif headings and square photo cards, like a client-facing content plan or approval board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--card:light-dark(#fff,#111);--ink:light-dark(#000,#fff);--soft:light-dark(#595959,#b8b8b8);--sage:light-dark(#000,#fff);--on:light-dark(#fff,#000);--sage-ink:light-dark(#000,#fff);--blue:light-dark(#0064E5,#5b9dff);--line:light-dark(#d9d9d9,#333);--serif:'Compass Serif','Source Serif 4',Georgia,serif;--sans:'Compass Sans','Figtree',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.brand{font-family:var(--serif);font-size:18px;white-space:nowrap;margin-right:auto;flex:none}
+.nav a{flex:none}
+.brand i{font:400 14px var(--sans);color:var(--soft);margin-left:10px}
+@media(max-width:480px){.brand i{display:none}}
+.nav a{color:var(--soft);text-decoration:none;font-size:14px;white-space:nowrap;padding:8px 0}
+.nav a:hover{color:var(--ink)}
+</style>
+<nav class="nav"><div class="wrap">
+  <span class="brand">Whitney Yeddis <i>The Yeddis Group | Compass</i></span>
+  <a href="#week1">Week 1</a>
+  <a href="#week2">Week 2</a>
+</div></nav>
+
+<style>
+.hero{--ink:#fff;--soft:#c4c4c4;--sage:#fff;--sage-ink:#fff;background:#000;color:#fff;padding:52px 0 48px}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.kicker{color:var(--sage-ink);font-size:14px;margin:0 0 14px}
+.hero h1{font-size:clamp(46px,11vw,92px);letter-spacing:-.025em;line-height:1}
+.rule{width:64px;height:1px;background:var(--sage);margin:28px 0 22px}
+.dates{color:var(--soft);margin:0;max-width:34ch}
+.tally{margin:18px 0 0;font-size:14px;color:var(--soft);max-width:40ch}.tally b{color:var(--ink);font-weight:500}
+.hero .toggle{color:#fff;border-color:#555}
+.fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.fan img{aspect-ratio:4/5;object-fit:cover}
+@media(min-width:860px){.hero{padding:88px 0}.hero .wrap{grid-template-columns:1fr 1.15fr;gap:56px}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Social media content plan</p>
+    <h1>The Year-End Calendar</h1>
+    <div class="rule"></div>
+    <p class="dates">Dec 23, 2026 – Jan 2, 2027 · Real estate social media for Whitney Yeddis, The Yeddis Group | Compass</p>
+    <p class="tally" id="tally">Tap <b>Approved</b> and it goes straight to Nicho. For <b>Needs revision</b>, write what to change and tap <b>Send to Nicho</b>.</p>
+    <button class="toggle" id="hidepast" aria-pressed="false">Hide past posts</button>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="img/xmas-1.webp" alt="" width="800" height="1000" fetchpriority="high">
+    <img src="img/meet-1.webp" alt="" width="800" height="1000" fetchpriority="high">
+    <img src="img/jan-1.webp" alt="" width="800" height="1000">
+  </div>
+</div></header>
+
+<style>
+.sec{padding:56px 0 32px}.sec+.sec{border-top:1px solid var(--ink)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(36px,7vw,56px);letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--sage-ink)}
+.grid{display:grid;gap:28px;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.grid[data-group=week1]{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+.card{background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .25s ease;opacity:0;translate:0 14px}
+.card.in{opacity:1;translate:0 0;transition:transform .25s ease,opacity .35s ease,translate .35s ease}
+@media(hover:hover){.card:hover{border-color:var(--ink)}.card:hover .slide img{transform:scale(1.03)}}
+.media{position:relative;background:var(--line)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow:hidden;aspect-ratio:4/5}
+.story .slide{aspect-ratio:9/16}
+.sq .slide{aspect-ratio:1/1}
+.reel iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#111}
+.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111}
+.slide img{height:100%;object-fit:cover;transition:transform .5s ease}
+.count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 9px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:transform .2s,background .2s}
+.dots i.on{background:#fff;transform:scale(1.35)}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#222;font-size:18px;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:opacity .2s}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.arrow:disabled{opacity:0;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.arrow{display:grid;opacity:0}.media:hover .arrow:not(:disabled){opacity:1}}
+.ph{aspect-ratio:4/5;display:grid;place-content:center;gap:10px;text-align:center;padding:24px;background:#000;color:#fff}
+.ph b{font:400 26px/1.15 var(--serif)}
+.ph small{opacity:.85;font-size:13px}
+.story .ph{aspect-ratio:9/16}
+.body{padding:18px 18px 20px}
+.day{font-size:14px;font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--ink);margin:0 0 12px}
+.tag{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-size:13px;padding:3px 10px;margin-bottom:10px}
+.card h3{font-size:22px;line-height:1.2;margin-bottom:14px}
+.cap{text-decoration:underline;text-underline-offset:4px;border:0;background:none;padding:10px 0;color:var(--sage-ink);font-weight:500;font-size:15px;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.cap.guide{display:flex;width:100%;justify-content:center;margin-bottom:6px;padding:10px 16px;background:var(--ink);color:var(--on);text-decoration:none}
+.cap span{transition:transform .2s ease}
+.cap:hover span,.cap:focus-visible span{transform:translateX(4px)}
+.cap:focus-visible,.arrow:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.note{color:var(--soft);font-size:14px;margin:0}
+.card{position:relative}
+.badge{position:absolute;top:12px;left:12px;z-index:3;font-size:12px;font-weight:500;padding:4px 10px;color:#fff;background:#000;border:1px solid #fff}
+.badge.no{background:#0064E5}
+.rev{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.rev-h{margin:0 0 10px;font-size:13px;color:var(--soft)}
+.rev-btns{display:flex;flex-wrap:wrap;gap:8px}
+.st{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:transparent;padding:8px 12px;font-size:14px;font-weight:500;transition:background .15s,color .15s,border-color .15s}
+.st.ok[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.st.no[aria-pressed=true]{background:#0064E5;border-color:#0064E5;color:#fff}
+@media(hover:hover){.st:hover{border-color:var(--ink)}}
+.rev-l{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
+.rev textarea{width:100%;font:16px/1.45 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 12px;resize:vertical}
+.rev textarea:focus-visible,.st:focus-visible,.save:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rev-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.save{min-height:44px;border:0;padding:8px 16px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px}
+.save:disabled,.st:disabled,.rev textarea:disabled{opacity:.5;cursor:default}
+.msg{font-size:13px;color:var(--soft)}
+</style>
+<main>
+  <section class="sec" id="week1"><div class="wrap">
+    <div class="sec-head"><h2>Week 1</h2><p>Dec 23 – Dec 26 · Instagram &amp; Facebook</p></div>
+    <div class="grid" data-group="week1"></div>
+  </div></section>
+
+  <section class="sec" id="week2"><div class="wrap">
+    <div class="sec-head"><h2>Week 2</h2><p>Dec 28 – Jan 2 · Instagram &amp; Facebook</p></div>
+    <div class="grid" data-group="week2"></div>
+  </div></section>
+</main>
+
+<style>
+.foot{background:#000;padding:52px 0 60px;color:#c4c4c4;font-size:14px}
+.foot b{display:block;font:400 30px var(--serif);color:#fff;margin-bottom:8px}
+</style>
+<footer class="foot"><div class="wrap">
+  <b>Whitney Yeddis</b>
+  The Yeddis Group | Compass · Grand County, Colorado · Content subject to client approval
+</div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(20,20,18,.6);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.modal.open{opacity:1;visibility:visible;transition:opacity .2s ease}
+.box{background:var(--card);width:100%;max-width:640px;max-height:min(86vh,860px);display:flex;flex-direction:column;transform:scale(.96);transition:transform .2s ease;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal.open .box{transform:scale(1)}
+.box header{padding:22px 22px 14px;border-bottom:1px solid var(--line);position:relative}
+.box .lbl{font-size:12px;color:var(--sage-ink);letter-spacing:.04em;margin:0 40px 6px 0}
+.box h2{font-size:clamp(24px,5vw,32px);margin-right:36px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1}
+.x:hover{background:var(--line)}
+.content{padding:18px 22px;overflow-y:auto;overscroll-behavior:contain}
+.content p{margin:0 0 14px}
+.content h4{font:500 16px var(--sans);margin:22px 0 8px}
+.content ul,.content ol{margin:0 0 14px;padding-left:22px}
+.content li{margin-bottom:4px}
+.content .k{font:500 12px var(--sans);letter-spacing:.06em;color:var(--sage-ink);margin:22px 0 8px}
+.content .tags{color:var(--sage-ink)}
+.content .src{font-size:13px;color:var(--soft)}
+.box footer{padding:14px 22px 18px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;padding:12px 18px;min-height:44px;background:var(--ink);color:var(--on);font-weight:500;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.modal{padding:0;place-items:end stretch}.box{max-width:none;max-height:90vh;transform:translateY(24px)}.modal.open .box{transform:none}}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:0}
+.bar p{margin:0;font-size:14px;color:var(--soft)}.bar b{color:var(--ink);font-weight:500}
+.bar .btn{white-space:nowrap;flex:none;padding:10px 14px}
+.bar p{flex:1 1 auto;font-size:13px}
+body{padding-bottom:84px}
+.pastflag{display:inline-block;font-size:11px;font-weight:500;color:#8a5a2b;background:light-dark(#f6ead9,#3a2e20);padding:2px 8px;border-radius:10px;vertical-align:middle}
+.card.past .media{opacity:.6}
+body.hide-past .card.past{display:none}
+.toggle{border:1px solid var(--line);background:transparent;border-radius:20px;padding:8px 14px;font-size:13px;min-height:40px;margin-top:14px}
+.sum{white-space:pre-wrap;font:14px/1.5 var(--sans);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:40vh;overflow:auto}
+</style>
+<div class="bar" role="region" aria-label="Review progress"><div class="wrap"><p id="bar-t"></p></div></div>
+<div class="sent" id="sent" role="dialog" aria-modal="true" aria-labelledby="sent-h" hidden><div class="sbox">
+  <p class="sic" aria-hidden="true">✓</p><h2 id="sent-h">Review sent</h2><p id="sent-t"></p>
+  <p class="snote">Nicho has your review. You can keep going.</p>
+  <button class="btn" id="sent-x">Back to calendar</button></div></div>
+<style>
+.sent{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.45)}
+.sent[hidden]{display:none}
+.sbox{background:var(--card,#fff);color:var(--ink);border-radius:14px;max-width:380px;width:100%;padding:28px 24px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sbox h2{font-size:30px;margin:4px 0 8px}
+.sic{margin:0 auto;width:52px;height:52px;border-radius:50%;background:var(--blue,#3a5a78);color:#fff;display:grid;place-items:center;font-size:26px}
+#sent-t{margin:0 0 10px}.snote{font-size:13px;color:var(--soft);margin:0 0 18px}
+.sbox .btn{width:100%}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
+  <div class="box">
+    <header>
+      <p class="lbl" id="m-lbl"></p>
+      <h2 id="m-title"></h2>
+      <button class="x" id="m-x" aria-label="Close">×</button>
+    </header>
+    <div class="content" id="m-body"></div>
+    <footer>
+      <button class="btn" id="m-copy">Copy caption</button>
+      <button class="btn ghost" id="m-close">Back to calendar</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+{
+const P=t=>t.trim().split(/\n\s*\n/).map(p=>'<p>'+p.trim().replace(/\n/g,'<br>')+'</p>').join('');
+const imgs=(k,n)=>Array.from({length:n},(_,i)=>`img/${k}-${i+1}.webp`);
+
+var posts=[
+{id:'wy-dec23',g:'week1',day:'Wed · Dec 23',fmt:'Carousel',title:'If each town were a Christmas movie',lbl:'WED · DEC 23 · CAROUSEL · LOCAL SHAREABLE',imgs:imgs('movie',8),
+cap:P(`If each Grand County town were a Christmas movie. Fraser, I'm sorry, but you know it's true.
+
+I've been sitting on this one since the first real snow, and I'll defend most of it. Kremmling as Christmas Vacation is not up for debate.
+
+Winter Park: Elf
+Fraser: Home Alone
+Granby: It's a Wonderful Life
+Grand Lake: The Holiday
+Tabernash: The Polar Express
+Kremmling: Christmas Vacation
+
+Which one did I get wrong? Drop your town and your movie in the comments, and send this to your Grand County group chat so they can fight about it too.`)},
+{id:'wy-dec24',g:'week1',day:'Thu · Dec 24',fmt:'Carousel',title:'Last-minute Christmas guide',lbl:'THU · DEC 24 · CAROUSEL · LOCAL GUIDE',imgs:imgs('xmas',6),
+cap:P(`Grand County moms, steal my last-minute Christmas guide. And yes, I found Santa.
+
+Every Christmas Eve I'm doing the same thing you are: trying to squeeze in the magic before the kids crash. So here's the plan I'm using with my two, all local, all Dec 24 and 25.
+
+Screenshot this for tomorrow. And if you know someone who keeps saying "we should do Christmas up here next year," or who's ready for something different next year (more room, a cabin of their own, a new town), just send me a DM. I'd love to help them find their spot before next December.`)+'<p class="tags">#WinterParkColorado #GrandCountyColorado #FraserColorado</p>'},
+{id:'wy-dec25',g:'week1',day:'Fri · Dec 25',fmt:'Carousel',title:'Christmas gift ideas',lbl:'FRI · DEC 25 · CAROUSEL · LISTING FEATURE',imgs:imgs('gift',7),
+cap:P(`Dear Santa, I can explain. 🎄
+
+I know I said I didn't need anything this year. Then I pictured stockings by the fireplace in Fraser. Christmas Eve in a hot tub in Granby. Snowshoeing a national park before the cinnamon rolls are gone.
+
+So here's my Grand County wish list. Five gifts, zero chance of fitting under the tree.
+
+Send this to your Santa. No message, just send it. They'll get the hint.
+
+See one you love? DM me the word on its tag and I'll help you unwrap it.
+
+Merry Christmas from my corner of the mountains to yours,
+Whitney`)},
+{id:'wy-dec26',g:'week1',day:'Sat · Dec 26',fmt:'Stories',title:'Story sequence',imgs:imgs('story',3),story:true},
+{id:'wy-dec28',g:'week2',day:'Mon · Dec 28',fmt:'Carousel',title:'Last-minute 2026 guide',lbl:'MON · DEC 28 · CAROUSEL · LOCAL GUIDE',imgs:imgs('year',6),
+cap:P(`Grand County moms, steal my last-minute guide before 2026 ends.
+
+Every year I tell myself I'll plan New Year's early. Every year it's December 28, the kids are home, and I'm making a list at the kitchen counter. So here's mine, all local, all Dec 28 to 31.
+
+Screenshot this and send it to your mom group chat. Make everyone pick one. And if you know someone who keeps saying "next year we're doing New Year's up here," or who's ready for something different in 2027, just send me a DM. I'd love to help.`)},
+{id:'wy-dec29',g:'week2',day:'Tue · Dec 29',fmt:'Carousel',title:'174 Hay Meadow',lbl:'TUE · DEC 29 · CAROUSEL · LISTING FEATURE',imgs:imgs('hay',5),
+cap:P(`BTW, it’s cool to want a mountain home for your own ski weekends and ask what rental options might look like when you’re away.
+
+At 174 Hay Meadow in Grand Park, Fraser, the personal-use appeal is easy to picture: your gear in the mudroom, breakfast before heading to Winter Park Resort, and a pool-table rematch waiting when you get home.
+
+Four bedrooms, 4.5 baths, multiple gathering spaces, and an oversized covered deck give you room to bring people along. The home is also offered fully furnished with select exclusions.
+
+If you’re considering a Grand County second home with rental potential, let’s look at how you actually plan to use it. Short-term rentals may allow personal stays between bookings, if permitted. A longer-term lease would require setting aside a longer stretch for a tenant. Both deserve a closer look at property restrictions, expenses, and management before you make a decision.
+
+This home has never been rented, so there’s no rental history to use as proof of income. We’d need to verify rental eligibility and assess the numbers before treating it as an investment.
+
+174 Hay Meadow | Fraser, Colorado
+$1,899,900 | 4 beds | 4.5 baths | Approximately 3,860 SF
+
+DM me “MOUNTAIN” to schedule a tour and talk through your second-home goals. We’ll start with the weekends you want—and the questions you need answered.`)},
+{id:'wy-dec30',g:'week2',day:'Wed · Dec 30',fmt:'Carousel',title:'January events guide',lbl:'WED · DEC 30 · CAROUSEL · LOCAL GUIDE',imgs:imgs('jan',5),
+cap:P(`Okay, so you're coming up in January. Here's what I'd tell you if we were sitting down for coffee.
+
+If you've only got one night, come on a Thursday. Jan 7 and 21 there's free sledding with a DJ in Winter Park. If you can only pick one weekend, make it Jan 29 to 31, because you should see the skijoring horses in Grand Lake at least once.
+
+In between, get a coffee in Fraser or Granby, ride the gondola up around sunset, and pick one thing off the bucket list. Just one. You can come back for the rest.
+
+Fair warning, though. This is how it starts. You come up for a weekend, and on the drive home somebody says, "Could we actually live here?"
+
+If that's you, send this to the person in the passenger seat.
+
+Then message me HOME, and we'll talk about the towns, the winters, what it costs and whether it's a good fit for you. No pressure, even if it's still just a daydream.
+
+Save this for your next trip, and check with the host before you drive up. Weather does what it wants here.`)},
+{id:'wy-dec31',g:'week2',day:'Thu · Dec 31',fmt:'Reel',title:'POV: Last day of 2026 in Grand County',lbl:'THU · DEC 31 · REEL · LOCAL SHAREABLE',ph:'Reel',
+guide:`<p><strong>Post:</strong> Thursday, December 31 at 7:00 AM Mountain</p>
+<p><strong>Bring:</strong> Your phone (fully charged) and one pair of gloves, worn in every outdoor shot</p>
+<p><strong>Hook on screen:</strong> POV: Last day of 2026 in Grand County...</p>
+<h4>How to film each pan</h4>
+<ol><li>Hold the phone upright at eye level, elbows tucked into your ribs.</li><li>Point your feet at where the pan will end, then twist your upper body to the left to start.</li><li>Hold still for 2 seconds.</li><li>Turn slowly from left to right for 4 seconds. Turn from your waist and keep your wrists still.</li><li>Hold still for 2 more seconds, then stop recording.</li><li>Do two takes of every shot.</li></ol>
+<p>Every pan goes left to right and covers about a quarter turn or less. Stand still while you film. No walking, zooming or tilting.</p>
+<p><strong>Phone settings:</strong> vertical, 1080p at 60 fps, 1x lens, grid on. Tap and hold on the brightest part of the scene to lock focus and exposure, so the snow keeps its detail.</p>
+<p class="k">SHOT LIST</p>
+`+[
+['0:00 to 0:02','Front porch','Your glove on the open door','Snow and mountains or trees','POV: Last day of 2026 in Grand County...'],
+['0:02 to 0:04','Kitchen window','Your hand around a mug','The snowy view outside'],
+['0:04 to 0:06','Entryway','Skis or sleds against the wall','A pile of snowy boots'],
+['0:06 to 0:08','Yard or driveway','Your glove on a snow shovel','Fresh snow and pines'],
+['0:08 to 0:10','Your nearest main street','A lit shop window','The snowy street'],
+['0:10 to 0:12','Your closest mountain view or park','Snowy trees','Peaks in the last light'],
+['0:12 to 0:15','Back porch or living room','Fireplace, fire pit or string lights','Window or sky at dusk, then hold still']
+].map((s,i)=>`<h4>Shot ${i+1}: ${s[1]}</h4><ul><li>Time in reel: ${s[0]}</li><li>Pan starts on: ${s[2]}</li><li>Pan ends on: ${s[3]}</li>${s[4]?`<li>Text on screen: ${s[4]}</li>`:''}</ul>`).join(''),
+cap:P(`POV: Last day of 2026 in Grand County, and there's nowhere else I need to be.
+
+Coffee by the window. Boots piled by the door. A little shoveling, a quick hello in town, and home before dark to start the fire.
+
+This is the part of living here that's hard to explain until you've had a day like it.
+
+If you're heading out tonight:
+
+Winter Park: free silent disco and sledding at Rendezvous Event Center, 7 to 9 PM
+
+Grand Lake: fireworks over the lake at midnight, weather permitting
+
+Send this to the person you'd want by the fire with you tonight.
+
+So which is it, out till midnight or asleep by 9?
+
+Happy New Year from my family to yours.
+
+Whitney Yeddis | The Yeddis Group, Compass`)+'<p class="tags">#GrandCountyColorado #WinterParkColorado #GrandLakeColorado #FraserColorado</p>'},
+{id:'wy-jan1',g:'week2',day:'Fri · Jan 1',fmt:'Carousel',title:'Meet Whitney',lbl:'FRI · JAN 1 · CAROUSEL · PERSONAL BRAND',imgs:imgs('meet',6),
+cap:P(`Hey, I'm Whitney Yeddis. Here's a little about me.
+I'm a mom, a Grand County local, and a Realtor here in the mountains. I help people buy and sell in Winter Park, Fraser, Granby and Grand Lake, and second homes are my specialty.
+
+I work with my family. My mother-in-law, Fran, and my brother-in-law, Josh, cover Denver and the Front Range, and I take care of everything up here.
+
+I went to Michigan State and studied advertising, which is funny, because talking about myself online has never come naturally to me.
+
+I'm the President of the Grand County Board of REALTORS®, and I serve on a Grand Foundation committee that helps fund housing, childcare and tourism. I care a lot about this place and the people who live here.
+
+I'm also a detail person. I read the fine print, I double-check the numbers, and if I don't know something, I'll tell you and go find the answer.
+
+And I love what I do. Helping someone find their place up here never gets old.
+
+So that's me. Now I'd love to hear about you. Where are you from, and what do you love most about Grand County?`)},
+{id:'wy-jan2',g:'week2',day:'Sat · Jan 2',fmt:'Stories',title:'“Start here” story sequence',imgs:imgs('story',3),story:true}
+];
+
+let first=true;
+const media=(p,i)=>{
+  if(p.ph) return `<div class="ph"><small>${p.ph}</small><b>${p.title}</b><small>Cover to come</small></div>`;
+  if(p.yt){const m=/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{11})/.exec(p.yt);if(m)return `<div class="media reel"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1" title="${p.title} reel" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><span class="count">Reel</span></div>`;}
+  if(p.video) return `<div class="media reel"><video src="${p.video}" poster="${p.poster}" muted loop playsinline controls preload="none" width="720" height="1280" aria-label="${p.title} reel"></video><span class="count">Reel</span></div>`;
+  const n=p.imgs.length;
+  const sl=p.imgs.map((s,j)=>{const eager=first&&j===0;return `<div class="slide"><img src="${s}" alt="${p.title}, slide ${j+1} of ${n}" width="800" height="${p.story?1422:p.sq?800:1000}" ${eager?'':'loading="lazy"'} decoding="async"></div>`}).join('');
+  first=false;
+  if(n<2) return `<div class="media${p.sq?' sq':''}${p.story?' story':''}"><div class="track">${sl}</div></div>`;
+  return `<div class="media${p.story?' story':''}"><div class="track" tabindex="0" aria-label="${p.title} slides">${sl}</div>
+  <span class="count">1 / ${n}</span><div class="dots">${p.imgs.map((_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</div>
+  <button class="arrow prev" aria-label="Previous slide" disabled>‹</button><button class="arrow next" aria-label="Next slide">›</button></div>`;
+};
+posts.forEach((p,i)=>{
+  const g=document.querySelector(`[data-group="${p.g}"]`);
+  g.insertAdjacentHTML('beforeend',`<article class="card${p.story?' story':''}" data-card="${p.id}"><span class="badge" hidden></span>${media(p,i)}
+  <div class="body"><p class="day">${p.day}</p><span class="tag">${p.fmt}</span><h3>${p.title}</h3>
+  ${p.guide?`<button class="cap guide" data-i="${i}">Filming guide <span>→</span></button>`:''}${p.cap?`<button class="cap" data-i="${i}">View caption <span>→</span></button>`:`<p class="note">${p.note||'Story sequence · swipe through the frames'}</p>`}
+  <div class="rev" data-id="${p.id}">
+    <p class="rev-h">Whitney's review</p>
+    <div class="rev-btns" role="group" aria-label="Review status for ${p.title}">
+      <button class="st ok" data-v="approved" aria-pressed="false">✓ Approved</button>
+      <button class="st no" data-v="revision" aria-pressed="false">✎ Needs revision</button>
+    </div>
+    <label class="rev-l" for="r-${p.id}">Remarks</label>
+    <textarea id="r-${p.id}" rows="3" placeholder="Leave a note for this post…"></textarea>
+    <div class="rev-f"><button class="save send1">Send to Nicho</button><span class="msg" aria-live="polite"></span></div>
+  </div></div></article>`);
+});
+
+/* carousels */
+document.querySelectorAll('.media').forEach(m=>{
+  const t=m.querySelector('.track'),dots=m.querySelectorAll('.dots i'),c=m.querySelector('.count'),pv=m.querySelector('.prev'),nx=m.querySelector('.next');
+  if(!dots.length)return;
+  const n=dots.length;let cur=0,raf=0;
+  const set=()=>{raf=0;const k=Math.round(t.scrollLeft/t.clientWidth);if(k===cur)return;dots[cur].classList.remove('on');cur=Math.max(0,Math.min(n-1,k));dots[cur].classList.add('on');c.textContent=`${cur+1} / ${n}`;pv.disabled=cur===0;nx.disabled=cur===n-1};
+  t.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(set)},{passive:true});
+  const go=d=>t.scrollTo({left:(cur+d)*t.clientWidth,behavior:'smooth'});
+  pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+});
+
+/* fade in */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+/* reels: play muted only while on screen */
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.reel video').forEach(v=>vo.observe(v));
+
+/* modal */
+const M=document.getElementById('modal'),mb=document.getElementById('m-body'),cp=document.getElementById('m-copy');
+let last=null;
+const open=(i,g)=>{const p=posts[i];document.getElementById('m-lbl').textContent=g?(p.lbl||'')+' · FILMING GUIDE':(p.lbl||'');document.getElementById('m-title').textContent=g?'How to film: '+p.title:p.title;mb.innerHTML=g?p.guide:p.cap;mb.scrollTop=0;cp.textContent=g?'Copy guide':'Copy caption';M.classList.add('open');M.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('m-x').focus()};
+const close=()=>{M.classList.remove('open');M.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.cap');if(b){last=b;open(+b.dataset.i,b.classList.contains('guide'))}});
+document.getElementById('m-x').addEventListener('click',close);
+document.getElementById('m-close').addEventListener('click',close);
+M.addEventListener('click',e=>{if(e.target===M)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
+cp.addEventListener('click',async()=>{const sm=mb.querySelector('.sum');const txt=(sm?sm.textContent:mb.innerText).trim();try{await navigator.clipboard.writeText(txt);cp.textContent='Copied ✓'}catch(err){const r=document.createRange();r.selectNodeContents(mb);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selected, press copy'}});
+}
+
+/* review: works for every viewer. Saved on this device first, synced to the shared store when the viewer may write there. */
+{
+const KEY='wyec-review-v1';
+const revs=[...document.querySelectorAll('.rev')];
+const byId=Object.fromEntries(posts.map(p=>[p.id,p]));
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const fmt=t=>{try{return new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+let db=null,col=null,canSync=false;
+const counts=()=>{const v=revs.map(r=>state[r.dataset.id]||{});const a=v.filter(x=>x.status==='approved').length,n=v.filter(x=>x.status==='revision').length;return{a,n,left:revs.length-a-n}};
+const tally=()=>{const {a,n,left}=counts();
+  for(const el of [document.getElementById('tally'),document.getElementById('bar-t')]){if(!el)continue;el.textContent='';
+    [[a,' approved'],[n,' need revision'],[left,' left']].forEach(([num,lab],k)=>{const b=document.createElement('b');b.textContent=num;el.append(b,lab+(k<2?' · ':''))});}};
+const paint=id=>{const d=state[id]||{};const r=revs.find(x=>x.dataset.id===id);if(!r)return;
+  r.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',String(d.status===b.dataset.v)));
+  const ta=r.querySelector('textarea');if(document.activeElement!==ta)ta.value=d.remark||'';
+  const badge=document.querySelector(`[data-card="${id}"] .badge`);
+  if(d.status==='approved'){badge.hidden=false;badge.className='badge';badge.textContent='✓ Approved'}
+  else if(d.status==='revision'){badge.hidden=false;badge.className='badge no';badge.textContent='Needs revision'}
+  else badge.hidden=true;};
+const msg=(id,t)=>{const r=revs.find(x=>x.dataset.id===id);if(r)r.querySelector('.msg').textContent=t};
+const timers={};
+/* Google Form that collects Whitney's reviews (no sign-in). */
+const FORM={action:'',post:'',status:'',remark:''};
+const sentBox=document.getElementById('sent'),sentT=document.getElementById('sent-t');let sentFrom=null;
+const showSent=(p,st)=>{sentT.textContent=`${p.day} \u00b7 ${p.title}: ${st}`;sentFrom=document.activeElement;sentBox.hidden=false;setTimeout(()=>document.getElementById('sent-x').focus(),50)};
+const hideSent=()=>{sentBox.hidden=true;if(sentFrom)sentFrom.focus()};
+document.getElementById('sent-x').addEventListener('click',hideSent);
+sentBox.addEventListener('click',e=>{if(e.target===sentBox)hideSent()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sentBox.hidden)hideSent()});
+const post=async(p,d)=>{const q=new URLSearchParams();
+  q.set(FORM.post,`Whitney's Year-End Calendar \u00b7 ${p.day} \u00b7 ${p.fmt} \u00b7 ${p.title}`);
+  q.set(FORM.status,d.status==='approved'?'Approved':d.status==='revision'?'Needs revision':'No status picked');
+  q.set(FORM.remark,(d.remark||'').trim()||'(no comment)');
+  await fetch(FORM.action,{method:'POST',mode:'no-cors',body:q});};
+const save=(id,patch,quiet)=>{
+  state[id]={...(state[id]||{}),...patch,updatedAt:new Date().toISOString()};persist();paint(id);tally();
+  if(!quiet)msg(id,'Saved on this device \u2713 Tap Send to Nicho when ready.');
+  if(canSync){clearTimeout(timers[id]);timers[id]=setTimeout(()=>{col.doc(id).set(state[id]).catch(e=>{if(e&&e.code==='invalid_argument')canSync=false})},600)}};
+revs.forEach(r=>{const id=r.dataset.id,ta=r.querySelector('textarea');
+  r.querySelectorAll('button,textarea').forEach(el=>el.disabled=false);
+  const ok=r.querySelector('.st.ok'),no=r.querySelector('.st.no');
+  const send=(d,label)=>{if(!FORM.action){msg(id,'The review box isn\u2019t connected yet.');return}
+    msg(id,'Sending\u2026');
+    post(byId[id],d).then(()=>{save(id,{...d,sentAt:new Date().toISOString()},true);msg(id,'Sent to Nicho \u2713 '+fmt(state[id].sentAt));showSent(byId[id],label)})
+    .catch(()=>msg(id,'Couldn\u2019t send. Check your connection and tap again.'))};
+  ok.addEventListener('click',()=>{save(id,{status:'approved',remark:ta.value},true);send({status:'approved',remark:ta.value},'Approved')});
+  no.addEventListener('click',()=>{const cur=(state[id]||{}).status;save(id,{status:cur==='revision'?'':'revision',remark:ta.value},true);
+    if((state[id]||{}).status==='revision'){msg(id,'Write what to change, then tap Send to Nicho.');ta.focus()}else msg(id,'')});
+  let t;ta.addEventListener('input',()=>{msg(id,'Saving…');clearTimeout(t);t=setTimeout(()=>save(id,{remark:ta.value}),500)});
+  r.querySelector('.send1').addEventListener('click',()=>{const d={...(state[id]||{}),remark:ta.value};
+    if(!d.status&&!d.remark.trim()){msg(id,'Pick Approved or Needs revision, or write a note, then tap Send.');return}
+    send({status:d.status||'',remark:d.remark},d.status==='approved'?'Approved':d.status==='revision'?'Needs revision':'Comment sent')});
+  paint(id);if(state[id]&&state[id].sentAt)msg(id,'Sent to Nicho \u2713 '+fmt(state[id].sentAt));
+});
+tally();
+
+/* summary to send back */
+const summary=()=>{const lines=['Whitney\u2019s review: The Year-End Calendar','Reviewed '+new Date().toLocaleString([],{dateStyle:'medium',timeStyle:'short'}),''];
+  const {a,n,left}=counts();lines.push(`${a} approved, ${n} need revision, ${left} not reviewed`,'');
+  const grp={approved:[],revision:[],'':[]};
+  const dt=p=>{const m=/([A-Z][a-z]{2}) (\d+)/.exec(p.day)||[];return (m[1]==='Dec'?0:100)+(+m[2]||0)};posts.filter(p=>p.id).slice().sort((x,y)=>dt(x)-dt(y)).forEach(p=>{const d=state[p.id]||{};(grp[d.status||'']).push([p,d])});
+  const sec=(h,arr)=>{if(!arr.length)return;lines.push(h);arr.forEach(([p,d])=>{lines.push(`\u2022 ${p.day} \u00b7 ${p.fmt} \u00b7 ${p.title}`);if(d.remark&&d.remark.trim())lines.push('   Remarks: '+d.remark.trim().replace(/\n+/g,' '))});lines.push('')};
+  sec('NEEDS REVISION',grp.revision);sec('APPROVED',grp.approved);sec('NOT REVIEWED YET',grp['']);
+  return lines.join('\n').trim()};
+const M=document.getElementById('modal'),mb=document.getElementById('m-body'),cp=document.getElementById('m-copy');
+document.getElementById('send')?.addEventListener('click',()=>{
+  const txt=summary();
+  document.getElementById('m-lbl').textContent='SEND YOUR REVIEW';
+  document.getElementById('m-title').textContent='Your review is ready to send';
+  mb.innerHTML='<p>Each post has its own <b>Send to Nicho</b> button. Or tap <b>Copy review</b>, then paste it into a reply to the email this link came in. Or tap <b>Email it</b> to open your mail app with it filled in.</p><pre class="sum"></pre><p><a class="btn ghost" id="mail" href="#">Email it</a></p>';
+  mb.querySelector('.sum').textContent=txt;
+  mb.querySelector('#mail').href='mailto:?subject='+encodeURIComponent('Review: The Year-End Calendar')+'&body='+encodeURIComponent(txt);
+  cp.textContent='Copy review';cp.dataset.mode='review';
+  M.classList.add('open');M.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
+
+/* optional shared sync (owner / editors signed in to Claude) */
+(async()=>{
+  for(let k=0;k<30&&!window.claude;k++)await new Promise(r=>setTimeout(r,100));
+  try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db)return;
+  try{col=db.collection('reviews');}catch(e){return}
+  col.onSnapshot(snap=>{let changed=false;
+    snap.docs.forEach(d=>{const v=d.data()||{};const mine=state[d.id];
+      if(v.updatedAt&&(!mine||!mine.updatedAt||v.updatedAt>mine.updatedAt)){state[d.id]=v;changed=true;paint(d.id);msg(d.id,'Saved ✓ '+fmt(v.updatedAt))}});
+    if(changed){persist();tally()}
+    canSync=true;
+  },()=>{canSync=false});
+})();
+}
+
+/* posts whose date has passed */
+{
+const now=new Date();now.setHours(0,0,0,0);
+const mon={Dec:11,Jan:0};
+posts.forEach(p=>{if(!p.id)return;const m=/([A-Z][a-z]{2}) (\d+)/.exec(p.day);if(!m)return;
+  const d=new Date(m[1]==='Dec'?2026:2027,mon[m[1]],+m[2]);
+  if(d<now){const c=document.querySelector(`[data-card="${p.id}"]`);if(c){c.classList.add('past');const t=document.createElement('span');t.className='pastflag';t.textContent='Date passed';c.querySelector('.day').append(' ',t)}}});
+const n=document.querySelectorAll('.card.past').length;
+const tg=document.getElementById('hidepast');
+if(!n){tg.hidden=true}else{tg.textContent=`Hide ${n} past post${n>1?'s':''}`;
+  tg.addEventListener('click',()=>{const on=document.body.classList.toggle('hide-past');tg.textContent=on?`Show ${n} past post${n>1?'s':''}`:`Hide ${n} past post${n>1?'s':''}`;tg.setAttribute('aria-pressed',String(on))})}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

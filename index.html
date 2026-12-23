@@ -133,38 +133,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .msg{font-size:13px;color:var(--soft)}
 </style>
 <style>
-.cal .months{display:grid;gap:36px}
-@media(min-width:900px){.cal .months{grid-template-columns:1fr 1fr}}
-.cal h3{font-size:28px;margin:0 0 14px}
-.cal .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal .dow{font-size:12px;color:var(--soft);text-align:center;padding-bottom:4px}
-.cal .d{min-height:58px;border:1px solid var(--line);background:var(--card);padding:5px;display:flex;flex-direction:column;gap:3px;text-align:left;border-radius:6px}
-.cal .d.empty{border:0;background:none}
-.cal .d .n{font-size:13px;color:var(--soft);line-height:1}
-.cal button.d{cursor:pointer;border-color:var(--sage)}
-.cal button.d .n{color:var(--ink);font-weight:500}
-.cal button.d[aria-pressed=true]{background:var(--sage);color:var(--bg)}
-.cal button.d[aria-pressed=true] .n,.cal button.d[aria-pressed=true] .chip{color:var(--bg);border-color:var(--bg)}
-.cal .d.today{outline:2px solid var(--ink);outline-offset:1px}
-.cal .dots{display:flex;flex-wrap:wrap;gap:3px}
-.cal .dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage)}
-.cal button.d[aria-pressed=true] .dots i{background:var(--bg)}
-.cal .chip{display:none;font-size:11px;line-height:1.25;border-left:2px solid var(--sage);padding-left:5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(min-width:760px){.cal .d{min-height:92px}.cal .chip{display:block}.cal .dots{display:none}}
-.cal .list{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
-.cal .list h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 10px}
-.cal .item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;border-radius:6px}
-.cal .item .t{flex:1}.cal .item .t small{display:block;color:var(--soft);font-size:13px}
-.cal .item .st{font-size:12px;color:var(--soft)}
-.cal .item .go{color:var(--sage-ink);white-space:nowrap}
-.cal .hint{color:var(--soft);font-size:14px;margin:0 0 18px}
+.cal .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cal .top h2{font-size:clamp(32px,6vw,48px);letter-spacing:-.01em}
+.cal select{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 32px 8px 12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.cal .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .dow{font-size:11px;color:var(--soft);text-align:center;padding:6px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+.cal .d{min-height:76px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;display:flex;flex-direction:column;gap:4px}
+.cal .d.out{background:color-mix(in srgb,var(--line) 25%,transparent)}
+.cal .d .n{font-size:12px;color:var(--soft);line-height:1}
+.cal .d.today .n{color:var(--sage-ink);font-weight:500}
+.cal .p{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.cal .p .th{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:var(--line)}
+.cal .p .nt{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;border-radius:3px;border:1px dashed var(--soft);font-size:9px;color:var(--soft);text-align:center}
+.cal .p .ty{display:block;font-size:9px;line-height:1.2;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .p .ti{display:none}
+@media(min-width:700px){.cal .d{min-height:120px;padding:6px}.cal .d .n{font-size:13px}.cal .p .ty{font-size:11px;color:var(--sage-ink)}.cal .p .ti{display:block;font-size:12px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.cal .key{font-size:13px;color:var(--soft);margin:10px 0 0}
 .card.flash{box-shadow:0 0 0 3px var(--sage);transition:box-shadow .3s}
 </style>
 <section class="sec cal" id="calendar"><div class="wrap">
-  <div class="sec-head"><h2>Calendar</h2><p>Every post on the day it goes out</p></div>
-  <p class="hint">Tap a date to see its posts, then tap a post to review it.</p>
-  <div class="months" id="cal-months"></div>
-  <div class="list" id="cal-list" hidden></div>
+  <div class="top"><h2>Calendar</h2><label><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Month</span><select id="cal-month"></select></label></div>
+  <div id="cal-grid"></div>
+  <p class="key">Tap a post to see it and leave your review.</p>
 </div></section>
 
 <main>
@@ -563,22 +553,20 @@ posts.forEach(p=>{if(!p.id)return;const m=/([A-Z][a-z]{2}) (\d+)/.exec(p.day||''
   const mo=MI[m[1]],y=mo>=11?2026:2027,k=`${y}-${mo}-${+m[2]}`;(byDay[k]=byDay[k]||[]).push(p)});
 const keys=Object.keys(byDay);if(!keys.length)return;
 const months=[...new Set(keys.map(k=>k.split('-').slice(0,2).join('-')))].sort((a,b)=>{const[ya,ma]=a.split('-').map(Number),[yb,mb]=b.split('-').map(Number);return ya-yb||ma-mb});
-const t=new Date(),tk=`${t.getFullYear()}-${t.getMonth()}-${t.getDate()}`;
-const box=document.getElementById('cal-months'),list=document.getElementById('cal-list');
-box.innerHTML=months.map(mk=>{const[y,m]=mk.split('-').map(Number);const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
-  let h=`<div><h3>${MN[m]} ${y}</h3><div class="grid7">`+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span class="dow">${d}</span>`).join('');
-  for(let i=0;i<first;i++)h+='<span class="d empty"></span>';
-  for(let d=1;d<=days;d++){const k=`${y}-${m}-${d}`,ps=byDay[k],td=k===tk?' today':'';
-    if(ps)h+=`<button class="d${td}" data-k="${k}" aria-pressed="false" aria-label="${MN[m]} ${d}, ${ps.length} post${ps.length>1?'s':''}"><span class="n">${d}</span><span class="dots">${ps.map(()=>'<i></i>').join('')}</span>${ps.map(p=>`<span class="chip">${esc(p.fmt)} · ${esc(p.title)}</span>`).join('')}</button>`;
-    else h+=`<span class="d${td}"><span class="n">${d}</span></span>`}
-  return h+'</div></div>'}).join('');
-const status=id=>{const b=document.querySelector(`[data-card="${id}"] .badge`);return b&&!b.hidden&&b.textContent.trim()?b.textContent.trim():'Not reviewed yet'};
-const show=k=>{box.querySelectorAll('button.d').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
-  const[y,m,d]=k.split('-').map(Number),ps=byDay[k];
-  list.innerHTML=`<h4>${MN[m]} ${d}, ${y}</h4>`+ps.map(p=>`<button class="item" data-go="${p.id}"><span class="t">${esc(p.title)}<small>${esc(p.fmt)} · ${esc(status(p.id))}</small></span><span class="go">See post →</span></button>`).join('');
-  list.hidden=false;list.scrollIntoView({behavior:'smooth',block:'nearest'})};
-box.addEventListener('click',e=>{const b=e.target.closest('button.d');if(b)show(b.dataset.k)});
-list.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const c=document.querySelector(`[data-card="${b.dataset.go}"]`);if(!c)return;
+const t=new Date(),tk=`${t.getFullYear()}-${t.getMonth()}-${t.getDate()}`,tm=`${t.getFullYear()}-${t.getMonth()}`;
+const sel=document.getElementById('cal-month'),grid=document.getElementById('cal-grid');
+sel.innerHTML=months.map(mk=>{const[y,m]=mk.split('-').map(Number);return `<option value="${mk}">${MN[m]} ${y}</option>`}).join('');
+sel.value=months.includes(tm)?tm:months[0];
+const thumb=p=>{const s=(p.imgs&&p.imgs[0])||p.poster;return s?`<img class="th" src="${s}" alt="" loading="lazy" decoding="async">`:`<span class="nt">${esc(p.fmt)}</span>`};
+const draw=()=>{const[y,m]=sel.value.split('-').map(Number);const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  let h='<div class="grid7">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span class="dow">${d}</span>`).join('');
+  for(let i=0;i<first;i++)h+='<span class="d out"></span>';
+  for(let d=1;d<=days;d++){const k=`${y}-${m}-${d}`,ps=byDay[k]||[];
+    h+=`<div class="d${k===tk?' today':''}"><span class="n">${d}</span>`+ps.map(p=>`<button class="p" data-go="${p.id}" aria-label="${MN[m]} ${d}: ${esc(p.fmt)}, ${esc(p.title)}">${thumb(p)}<span class="ty">${esc(p.fmt)}</span><span class="ti">${esc(p.title)}</span></button>`).join('')+'</div>'}
+  const tail=(7-(first+days)%7)%7;for(let i=0;i<tail;i++)h+='<span class="d out"></span>';
+  grid.innerHTML=h+'</div>'};
+sel.addEventListener('change',draw);draw();
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const c=document.querySelector(`[data-card="${b.dataset.go}"]`);if(!c)return;
   if(c.classList.contains('past')&&document.body.classList.contains('hide-past'))document.getElementById('hidepast')?.click();
   c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2200)});
 })();

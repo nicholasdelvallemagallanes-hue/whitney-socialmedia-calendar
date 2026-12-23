@@ -117,13 +117,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note{color:var(--soft);font-size:14px;margin:0}
 .card{position:relative}
 .badge{position:absolute;top:12px;left:12px;z-index:3;font-size:12px;font-weight:500;padding:4px 10px;color:#fff;background:#000;border:1px solid #fff}
-.badge.no{background:#0064E5}
+.badge.no{background:#fff;color:#000;border-color:#000}
 .rev{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .rev-h{margin:0 0 10px;font-size:13px;color:var(--soft)}
 .rev-btns{display:flex;flex-wrap:wrap;gap:8px}
 .st{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:transparent;padding:8px 12px;font-size:14px;font-weight:500;transition:background .15s,color .15s,border-color .15s}
 .st.ok[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on)}
-.st.no[aria-pressed=true]{background:#0064E5;border-color:#0064E5;color:#fff}
+.st.no[aria-pressed=true]{background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-weight:600}
 @media(hover:hover){.st:hover{border-color:var(--ink)}}
 .rev-l{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
 .rev textarea{width:100%;font:16px/1.45 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 12px;resize:vertical}

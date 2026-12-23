@@ -576,7 +576,7 @@ const status=id=>{const b=document.querySelector(`[data-card="${id}"] .badge`);r
 const show=k=>{box.querySelectorAll('button.d').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
   const[y,m,d]=k.split('-').map(Number),ps=byDay[k];
   list.innerHTML=`<h4>${MN[m]} ${d}, ${y}</h4>`+ps.map(p=>`<button class="item" data-go="${p.id}"><span class="t">${esc(p.title)}<small>${esc(p.fmt)} · ${esc(status(p.id))}</small></span><span class="go">See post →</span></button>`).join('');
-  list.hidden=false};
+  list.hidden=false;list.scrollIntoView({behavior:'smooth',block:'nearest'})};
 box.addEventListener('click',e=>{const b=e.target.closest('button.d');if(b)show(b.dataset.k)});
 list.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const c=document.querySelector(`[data-card="${b.dataset.go}"]`);if(!c)return;
   if(c.classList.contains('past')&&document.body.classList.contains('hide-past'))document.getElementById('hidepast')?.click();

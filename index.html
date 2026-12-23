@@ -147,7 +147,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cal .p .nt{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;border-radius:3px;border:1px dashed var(--soft);font-size:9px;color:var(--soft);text-align:center}
 .cal .p .ty{display:block;font-size:9px;line-height:1.2;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal .p .ti{display:none}
-@media(min-width:700px){.cal .d{min-height:120px;padding:6px}.cal .d .n{font-size:13px}.cal .p .ty{font-size:11px;color:var(--sage-ink)}.cal .p .ti{display:block;font-size:12px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media(min-width:700px){.cal .d{min-height:110px;padding:6px}.cal .p{display:grid;grid-template-columns:34px 1fr;column-gap:7px;align-items:start;padding:3px 0}.cal .p .th,.cal .p .nt{grid-row:1/3;width:34px}.cal .p .ty{margin-top:0}.cal .d .n{font-size:13px}.cal .p .ty{font-size:11px;color:var(--sage-ink)}.cal .p .ti{display:block;font-size:12px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .cal .key{font-size:13px;color:var(--soft);margin:10px 0 0}
 .card.flash{box-shadow:0 0 0 3px var(--sage);transition:box-shadow .3s}
 </style>
@@ -557,7 +557,7 @@ const t=new Date(),tk=`${t.getFullYear()}-${t.getMonth()}-${t.getDate()}`,tm=`${
 const sel=document.getElementById('cal-month'),grid=document.getElementById('cal-grid');
 sel.innerHTML=months.map(mk=>{const[y,m]=mk.split('-').map(Number);return `<option value="${mk}">${MN[m]} ${y}</option>`}).join('');
 sel.value=months.includes(tm)?tm:months[0];
-const thumb=p=>{const s=(p.imgs&&p.imgs[0])||p.poster;return s?`<img class="th" src="${s}" alt="" loading="lazy" decoding="async">`:`<span class="nt">${esc(p.fmt)}</span>`};
+const thumb=p=>{const s=(p.imgs&&p.imgs[0])||p.poster;return s?`<img class="th" src="${s}" alt="" loading="lazy" decoding="async">`:`<span class="nt"></span>`};
 const draw=()=>{const[y,m]=sel.value.split('-').map(Number);const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
   let h='<div class="grid7">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span class="dow">${d}</span>`).join('');
   for(let i=0;i<first;i++)h+='<span class="d out"></span>';

@@ -434,7 +434,7 @@ const paint=id=>{const d=state[id]||{};const r=revs.find(x=>x.dataset.id===id);i
 const msg=(id,t)=>{const r=revs.find(x=>x.dataset.id===id);if(r)r.querySelector('.msg').textContent=t};
 const timers={};
 /* Google Form that collects Whitney's reviews (no sign-in). */
-const FORM={action:'',post:'',status:'',remark:''};
+const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSfFNJdKbt4QaC0Z-vhoetuzStW2Fo8wvzS55rXD_0JVSKKOLA/formResponse',post:'entry.867952230',status:'entry.1462987310',remark:'entry.1491803462'};
 const sentBox=document.getElementById('sent'),sentT=document.getElementById('sent-t');let sentFrom=null;
 const showSent=(p,st)=>{sentT.textContent=`${p.day} \u00b7 ${p.title}: ${st}`;sentFrom=document.activeElement;sentBox.hidden=false;setTimeout(()=>document.getElementById('sent-x').focus(),50)};
 const hideSent=()=>{sentBox.hidden=true;if(sentFrom)sentFrom.focus()};

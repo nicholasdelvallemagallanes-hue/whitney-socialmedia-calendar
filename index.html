@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whitney&#39;s Year-End Calendar</title>
+<title>Whitney Social Media Calendar</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="A mobile-first social media content calendar website for a mountain real estate agent, covering late December 2026 to January 2, 2027. The client swipes through carousels and story sequences, opens and copies each caption, then taps Approved or Needs revision and leaves remarks. Black and white brokerage design with large serif headings and square photo cards, like a client-facing content plan or approval board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="hero"><div class="wrap">
   <div>
     <p class="kicker">Social media content plan</p>
-    <h1>The Year-End Calendar</h1>
+    <h1>Whitney Social Media Calendar</h1>
     <div class="rule"></div>
     <p class="dates">Dec 23, 2026 – Jan 2, 2027 · Real estate social media for Whitney Yeddis, The Yeddis Group | Compass</p>
     <p class="tally" id="tally">Tap <b>Approved</b> and it goes straight to Nicho. For <b>Needs revision</b>, write what to change and tap <b>Send to Nicho</b>.</p>
@@ -442,7 +442,7 @@ document.getElementById('sent-x').addEventListener('click',hideSent);
 sentBox.addEventListener('click',e=>{if(e.target===sentBox)hideSent()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sentBox.hidden)hideSent()});
 const post=async(p,d)=>{const q=new URLSearchParams();
-  q.set(FORM.post,`Whitney's Year-End Calendar \u00b7 ${p.day} \u00b7 ${p.fmt} \u00b7 ${p.title}`);
+  q.set(FORM.post,`Whitney Social Media Calendar \u00b7 ${p.day} \u00b7 ${p.fmt} \u00b7 ${p.title}`);
   q.set(FORM.status,d.status==='approved'?'Approved':d.status==='revision'?'Needs revision':'No status picked');
   q.set(FORM.remark,(d.remark||'').trim()||'(no comment)');
   await fetch(FORM.action,{method:'POST',mode:'no-cors',body:q});};
@@ -469,7 +469,7 @@ revs.forEach(r=>{const id=r.dataset.id,ta=r.querySelector('textarea');
 tally();
 
 /* summary to send back */
-const summary=()=>{const lines=['Whitney\u2019s review: The Year-End Calendar','Reviewed '+new Date().toLocaleString([],{dateStyle:'medium',timeStyle:'short'}),''];
+const summary=()=>{const lines=['Whitney\u2019s review: Whitney Social Media Calendar','Reviewed '+new Date().toLocaleString([],{dateStyle:'medium',timeStyle:'short'}),''];
   const {a,n,left}=counts();lines.push(`${a} approved, ${n} need revision, ${left} not reviewed`,'');
   const grp={approved:[],revision:[],'':[]};
   const dt=p=>{const m=/([A-Z][a-z]{2}) (\d+)/.exec(p.day)||[];return (m[1]==='Dec'?0:100)+(+m[2]||0)};posts.filter(p=>p.id).slice().sort((x,y)=>dt(x)-dt(y)).forEach(p=>{const d=state[p.id]||{};(grp[d.status||'']).push([p,d])});
@@ -483,7 +483,7 @@ document.getElementById('send')?.addEventListener('click',()=>{
   document.getElementById('m-title').textContent='Your review is ready to send';
   mb.innerHTML='<p>Each post has its own <b>Send to Nicho</b> button. Or tap <b>Copy review</b>, then paste it into a reply to the email this link came in. Or tap <b>Email it</b> to open your mail app with it filled in.</p><pre class="sum"></pre><p><a class="btn ghost" id="mail" href="#">Email it</a></p>';
   mb.querySelector('.sum').textContent=txt;
-  mb.querySelector('#mail').href='mailto:?subject='+encodeURIComponent('Review: The Year-End Calendar')+'&body='+encodeURIComponent(txt);
+  mb.querySelector('#mail').href='mailto:?subject='+encodeURIComponent('Review: Whitney Social Media Calendar')+'&body='+encodeURIComponent(txt);
   cp.textContent='Copy review';cp.dataset.mode='review';
   M.classList.add('open');M.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
 
